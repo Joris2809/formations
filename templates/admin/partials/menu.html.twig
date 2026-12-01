@@ -1,0 +1,42 @@
+{% set route = app.request.attributes.get('_route') %}
+
+<div class="mb-4 rounded-box bg-base-100 p-3">
+    <p class="font-semibold">
+        {{ app.user.firstName }} {{ app.user.lastName }}
+    </p>
+    <p class="text-xs text-base-content/60">
+        {{ app.user.email }}
+    </p>
+</div>
+
+<ul class="menu w-full rounded-box bg-base-100">
+
+    <li>
+        <a href="{{ path('app_admin_index') }}"
+           class="{{ route == 'app_admin_index' ? 'menu-active' : '' }}">
+            Tableau de bord
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_admin_courses') }}"
+           class="{{ route starts with 'app_admin_course' ? 'menu-active' : '' }}">
+            Gestion des cours
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_admin_users') }}"
+           class="{{ route starts with 'app_admin_user' ? 'menu-active' : '' }}">
+            Gestion des utilisateurs
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_admin_news') }}"
+           class="{{ route starts with 'app_admin_news' ? 'menu-active' : '' }}">
+            Gestion des actualités
+        </a>
+    </li>
+
+</ul>

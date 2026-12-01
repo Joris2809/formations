@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Administration - {% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('styles/generated.css') }}">
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body class="min-h-screen flex flex-col">
+
+    {% include 'admin/partials/navbar.html.twig' %}
+
+    <div class="flex flex-1">
+        <aside class="hidden md:block w-64 bg-base-200 p-4">
+            {% include 'admin/partials/menu.html.twig' %}
+        </aside>
+
+        <main class="flex-1 p-6">
+            {% include 'admin/partials/flash.html.twig' %}
+            {% block body %}{% endblock %}
+        </main>
+    </div>
+
+</body>
+</html>

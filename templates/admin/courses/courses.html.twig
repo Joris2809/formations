@@ -1,0 +1,106 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent() }}Cours{% endblock %}
+
+
+{% block body %}
+
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-light">Gestion des cours</h1>
+            <p class="mt-1 text-base-content/60">
+                Gérez vos formations et leur publication.
+            </p>
+        </div>
+
+        <a href="{{ path('app_admin_course_new') }}"
+           class="btn btn-primary">
+            <span class="text-lg">+</span>
+            Ajouter un cours
+        </a>
+    </div>
+
+
+    <div class="overflow-x-auto">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Level</th>
+                    <th>Durée</th>
+                    <th>Prix</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                    <tr>
+                        <td>
+                            {% if course.image %}
+                                <img src="{{ asset('images/course/' ~ course.image) }}"
+                                     alt="{{ course.name }}"
+                                     class="h-12 w-20 rounded object-cover">
+                            {% else %}
+                                <div class="h-12 w-20 rounded bg-base-300"></div>
+                            {% endif %}
+                        </td>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.category.name }}</td>
+                        <td>{{ course.level.name }}</td>
+                        <td>{{ course.duration }}</td>
+                        <td>{{ course.price|number_format(2, ',', ' ') }} €</td>
+                        <td>
+                            {% if course.published %}
+                                <span class="badge badge-success">Visible</span>
+                            {% else %}
+                                <span class="badge badge-ghost">Masquée</span>
+                            {% endif %}
+                        </td>                        
+                        <td>
+                            <div class="flex flex-wrap gap-2">
+
+                                <a href="{{ path('app_admin_course_edit', {id: course.id}) }}"
+                                class="btn btn-sm btn-info">
+                                    Modifier
+                                </a>
+
+                                <form method="post"
+                                    action="{{ path('app_admin_course_toggle', {id: course.id}) }}">
+
+                                    <input type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('toggle' ~ course.id) }}">
+
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        {{ course.isPublished ? 'Masquer' : 'Afficher' }}
+                                    </button>
+                                </form>
+
+                                <form method="post"
+                                    action="{{ path('app_admin_course_delete', {id: course.id}) }}"
+                                    onsubmit="return confirm('Supprimer définitivement cette formation ?');">
+
+                                    <input type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('delete' ~ course.id) }}">
+
+                                    <button type="submit" class="btn btn-sm btn-error">
+                                        Supprimer
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">Aucune formation.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

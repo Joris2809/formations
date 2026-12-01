@@ -1,0 +1,168 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent() }}Utilisateurs{% endblock %}
+
+{% block body %}
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Gestion des utilisateurs</h1>
+
+        <a href="{{ path('app_admin_user_new') }}"
+        class="btn btn-primary">
+            <i class="fa-solid fa-plus mr-2"></i>
+            Ajouter un utilisateur
+        </a>
+    </div>
+
+    <div class="stats shadow mb-6 bg-base-200">
+        <div class="stat">
+            <div class="stat-title">Nombre d'utilisateurs</div>
+            <div class="stat-value">{{ users|length }}</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Comptes actifs</div>
+            <div class="stat-value text-success">
+                {{ users|filter(u => not u.isDisabled)|length }}
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Comptes désactivés</div>
+            <div class="stat-value text-error">
+                {{ users|filter(u => u.isDisabled)|length }}
+            </div>
+        </div>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="table table-zebra">
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Inscription</th>
+                    <th>Dernière connexion</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                {% if user.imageName %}
+                                    <img
+                                        src="{{ asset('images/users/' ~ user.imageName) }}"
+                                        alt="{{ user.firstName }}"
+                                        class="w-10 h-10 rounded-full object-cover"
+                                    >
+                                {% else %}
+                                    <div class="avatar placeholder">
+                                        <div class="bg-neutral text-neutral-content rounded-full w-10">
+                                            <span>
+                                                {{ user.firstName|first|upper }}{{ user.lastName|first|upper }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+                                <div>
+                                    <div class="font-bold">
+                                        {{ user.firstName }} {{ user.lastName }}
+                                    </div>
+                                    <div class="text-xs opacity-60">
+                                        ID : {{ user.id }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>{{ user.email }}</td>
+
+                        <td>
+                            {% if 'ROLE_ADMIN' in user.roles %}
+                                <span class="badge badge-primary">Administrateur</span>
+                            {% else %}
+                                <span class="badge badge-ghost">Utilisateur</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ user.createdAt ? user.createdAt|date('d/m/Y') : '-' }}
+                        </td>
+
+                        <td>
+                            {{ user.lastLogAt ? user.lastLogAt|date('d/m/Y H:i') : 'Jamais connecté' }}
+                        </td>
+
+                        <td>
+                            {% if user.isDisabled %}
+                                <span class="badge badge-error">Désactivé</span>
+                            {% else %}
+                                <span class="badge badge-success">Actif</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="flex flex-wrap gap-2">
+
+                                {% if user.id != app.user.id %}
+
+                                    <a href="{{ path('app_admin_user_edit', {id: user.id}) }}"
+                                    class="btn btn-sm btn-warning">
+                                        Modifier
+                                    </a>
+                                    <form method="post"
+                                          action="{{ path('app_admin_user_toggle', {id: user.id}) }}">
+
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token('toggle_user_' ~ user.id) }}">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-warning">
+                                            {{ user.isDisabled ? 'Activer' : 'Désactiver' }}
+                                        </button>
+                                    </form>
+
+                                    <form method="post"
+                                          action="{{ path('app_admin_user_delete', {id: user.id}) }}"
+                                          onsubmit="return confirm('Supprimer définitivement cet utilisateur ?');">
+
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token('delete_user_' ~ user.id) }}">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-error">
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                {% else %}
+                                    <span class="text-xs opacity-60">
+                                        Votre compte
+                                    </span>
+                                {% endif %}
+
+                            </div>
+                        </td>
+                    </tr>
+
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-8">
+                            Aucun utilisateur enregistré.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

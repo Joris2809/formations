@@ -1,0 +1,50 @@
+<div class="navbar bg-base-100 shadow-sm px-6">
+    <div class="flex-1">
+        <a href="{{ path('home') }}" class="text-xl font-bold">Formations</a>
+    </div>
+    <ul class="menu menu-horizontal">
+        <li><a href="{{ path('home') }}">Accueil</a></li>
+        <li><a href="{{ path('courses') }}">Formations</a></li>
+        <li><a href="{{ path('news') }}">Actualités</a></li>
+        <li><a href="{{ path('contact') }}">Contact</a></li>
+    </ul>
+
+    {# Gestion de l'authentification et du Profil #}
+    <div class="navbar-end ml-auto">
+        {% if app.user %}
+            {# Si l'utilisateur est connecté : Menu Dropdown #}
+            <div class="dropdown dropdown-end">
+                <div tabindex="0" role="button" class="btn btn-ghost flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full overflow-hidden bg-gray-300">
+                        <img src="{{ asset('images/user/' ~ (app.user.imageName ?? 'default.png')) }}" alt="Avatar" class="w-full h-full object-cover" />
+                    </div>
+                    <span>{{ app.user.firstName }} {{ app.user.lastName }}</span>
+                </div>
+                
+                <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52 mt-3">
+                    <li><a href="#">Mon compte</a></li>
+                    <li><a href="#">Mettre à jour mon compte</a></li>
+                    <li><a href="#">Changer mon mot de passe</a></li>
+                    
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <div class="divider my-1"></div>
+                        <li><a href="{{ path('app_admin_courses') }}">Administration</a></li>
+                    {% endif %}
+                    
+                    <div class="divider my-1"></div>
+                    <li><a href="{{ path('app_logout') }}">Logout</a></li>
+                </ul>
+            </div>
+        {% else %}
+            {# Si l'utilisateur est anonyme : Boutons Se connecter et S'inscrire #}
+            <div class="flex gap-2">
+                <a href="{{ path('app_login') }}" class="btn btn-ghost btn-sm">Se connecter</a>
+                <a href="{{ path('app_register') }}" class="btn btn-primary btn-sm">S'inscrire</a>
+            </div>
+        {% endif %}
+    </div>
+
+
+
+
+</div>

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <section class="hero bg-base-200 py-20">
+        <div class="hero-content text-center">
+            <div class="max-w-xl">
+                <h1 class="text-5xl font-bold">Apprenez à votre rythme</h1>
+                <p class="py-6">Des formations en ligne simples et efficaces pour progresser dans le domaine qui vous passionne.</p>
+                <a href="{{ path('courses') }}" class="btn btn-primary">Découvrir nos formations</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold mb-8">Nos dernières formations</h2>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {% for course in latestCourses %}
+                <div class="card bg-base-100 shadow-sm">
+                    <figure>
+                        <img src="https://picsum.photos/seed/{{ course.id }}/400/250" alt="{{ course.name }}">
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title">{{ course.name }}</h3>
+                        <p>{{ course.smallDescription|u.truncate(80, '…') }}</p>
+                        <div class="card-actions justify-between items-center">
+                            <span class="font-bold">{{ course.price|number_format(2, ',', ' ') }} €</span>
+                            <span class="badge badge-outline">{{ course.level.name }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p>Aucune formation pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,143 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block body %}
+<div class="min-h-[75vh] flex items-center justify-center px-4 py-12">
+    <div class="card bg-base-100 shadow-xl border border-base-300 w-full max-w-md">
+        <div class="card-body p-8 sm:p-10">
+
+            <div class="text-center mb-6">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-primary/10 text-primary rounded-full p-4">
+                        {{ ux_icon('lucide:user-plus', {class: 'w-8 h-8'}) }}
+                    </div>
+                </div>
+
+                <h1 class="text-3xl font-bold">Créer un compte</h1>
+                <p class="text-base-content/60 mt-2">
+                    Rejoignez-nous dès maintenant !
+                </p>
+            </div>
+
+            {{ form_errors(registrationForm) }}
+
+            {{ form_start(registrationForm, {
+                attr: {class: 'space-y-4'}
+            }) }}
+
+                {# Nom #}
+                <div class="form-control">
+                    {{ form_label(registrationForm.lastName, 'Nom', {
+                        label_attr: {class: 'label font-medium'}
+                    }) }}
+
+                    <div class="flex items-center gap-3 input input-bordered w-full">
+                        {{ ux_icon('lucide:user', {class: 'w-5 h-5 text-base-content/50'}) }}
+                        {{ form_widget(registrationForm.lastName, {
+                            attr: {
+                                class: 'grow outline-none bg-transparent',
+                                placeholder: 'Votre nom',
+                                autocomplete: 'family-name'
+                            }
+                        }) }}
+                    </div>
+
+                    {{ form_errors(registrationForm.lastName) }}
+                </div>
+
+                {# Prénom #}
+                <div class="form-control">
+                    {{ form_label(registrationForm.firstName, 'Prénom', {
+                        label_attr: {class: 'label font-medium'}
+                    }) }}
+
+                    <div class="flex items-center gap-3 input input-bordered w-full">
+                        {{ ux_icon('lucide:user', {class: 'w-5 h-5 text-base-content/50'}) }}
+                        {{ form_widget(registrationForm.firstName, {
+                            attr: {
+                                class: 'grow outline-none bg-transparent',
+                                placeholder: 'Votre prénom',
+                                autocomplete: 'given-name'
+                            }
+                        }) }}
+                    </div>
+
+                    {{ form_errors(registrationForm.firstName) }}
+                </div>
+
+                {# Email #}
+                <div class="form-control">
+                    {{ form_label(registrationForm.email, 'Adresse e-mail', {
+                        label_attr: {class: 'label font-medium'}
+                    }) }}
+
+                    <div class="flex items-center gap-3 input input-bordered w-full">
+                        {{ ux_icon('lucide:mail', {class: 'w-5 h-5 text-base-content/50'}) }}
+                        {{ form_widget(registrationForm.email, {
+                            attr: {
+                                class: 'grow outline-none bg-transparent',
+                                placeholder: 'exemple@email.com',
+                                autocomplete: 'email'
+                            }
+                        }) }}
+                    </div>
+
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+
+                {# Mot de passe #}
+                <div class="form-control">
+                    {{ form_label(registrationForm.plainPassword, 'Mot de passe', {
+                        label_attr: {class: 'label font-medium'}
+                    }) }}
+
+                    <div class="flex items-center gap-3 input input-bordered w-full">
+                        {{ ux_icon('lucide:lock', {class: 'w-5 h-5 text-base-content/50'}) }}
+                        {{ form_widget(registrationForm.plainPassword, {
+                            attr: {
+                                class: 'grow outline-none bg-transparent',
+                                placeholder: 'Votre mot de passe',
+                                autocomplete: 'new-password'
+                            }
+                        }) }}
+                    </div>
+
+                    {{ form_errors(registrationForm.plainPassword) }}
+                </div>
+
+                {# Conditions d'utilisation #}
+                <div class="form-control">
+                    <label class="label cursor-pointer justify-start gap-3">
+                        {{ form_widget(registrationForm.agreeTerms, {
+                            attr: {class: 'checkbox checkbox-primary'}
+                        }) }}
+                        <span class="label-text">
+                            J'accepte les conditions d'utilisation
+                        </span>
+                    </label>
+
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-full mt-4">
+                    Créer mon compte
+                    {{ ux_icon('lucide:arrow-right', {class: 'w-5 h-5'}) }}
+                </button>
+
+            {{ form_end(registrationForm) }}
+
+            <div class="divider">OU</div>
+
+            <p class="text-center text-sm text-base-content/70">
+                Vous avez déjà un compte ?
+                <a href="{{ path('app_login') }}" class="link link-primary font-semibold">
+                    Se connecter
+                </a>
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

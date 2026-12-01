@@ -1,0 +1,104 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}
+    {{ parent() }}{{ title }}
+{% endblock %}
+
+{% block body %}
+
+    {# En-tête #}
+    <div class="mb-8">
+
+        <a
+            href="{{ path('app_admin_news') }}"
+            class="btn btn-ghost btn-sm mb-4"
+        >
+            Retour aux actualités
+        </a>
+
+        <h1 class="text-3xl font-light">
+            {{ title }}
+        </h1>
+
+        <p class="text-base-content/60 mt-1">
+            Complétez les informations de votre actualité.
+        </p>
+
+    </div>
+
+
+    {# Formulaire #}
+    <div class="card bg-base-100 shadow-md max-w-4xl">
+
+        <div class="card-body">
+
+            {{ form_start(form) }}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    {# Titre #}
+                    <div class="md:col-span-2">
+                        {{ form_row(form.title) }}
+                    </div>
+
+
+                    {# Introduction #}
+                    <div class="md:col-span-2">
+                        {{ form_row(form.introduction) }}
+                    </div>
+
+
+                    {# Contenu complet #}
+                    <div class="md:col-span-2">
+                        {{ form_row(form.content) }}
+                    </div>
+
+
+                    {# Image #}
+                    <div class="md:col-span-2">
+                        {{ form_row(form.image) }}
+                    </div>
+
+
+                    {# Publication #}
+                    <div class="md:col-span-2">
+
+                        <div class="form-control">
+                            {{ form_row(form.isPublished) }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="divider"></div>
+
+
+                {# Boutons #}
+                <div class="flex justify-end gap-3">
+
+                    <a
+                        href="{{ path('app_admin_news') }}"
+                        class="btn btn-ghost"
+                    >
+                        Annuler
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        {{ button_label }}
+                    </button>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+
+    </div>
+
+{% endblock %}

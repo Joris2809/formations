@@ -1,0 +1,222 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}
+    {{ parent() }}Actualités
+{% endblock %}
+
+{% block body %}
+
+    {# Messages flash #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+
+            <div class="alert {{ label == 'success' ? 'alert-success' : 'alert-error' }} mb-6">
+                <span>{{ message }}</span>
+            </div>
+
+        {% endfor %}
+    {% endfor %}
+
+
+    {# Titre et bouton d'ajout #}
+    <div class="flex justify-between items-center mb-8">
+
+        <div>
+
+            <h1 class="text-3xl font-light">
+                Gestion des actualités
+            </h1>
+
+            <p class="mt-1 text-base-content/60">
+                Gérez vos actualités et leur publication.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ path('app_admin_news_new') }}"
+            class="btn btn-primary"
+        >
+            <span class="text-lg">+</span>
+            Ajouter une actualité
+        </a>
+
+    </div>
+
+
+    {# Tableau des actualités #}
+    <div class="overflow-x-auto">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+                    <th>Image</th>
+                    <th>Titre</th>
+                    <th>Introduction</th>
+                    <th>Date de création</th>
+                    <th>Date de publication</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in news %}
+
+                    <tr>
+
+                        {# Image #}
+                        <td>
+
+                            {% if item.image %}
+
+                                <img
+                                    src="{{ asset('uploads/news/' ~ item.image) }}"
+                                    alt="{{ item.title }}"
+                                    class="h-12 w-20 rounded object-cover"
+                                >
+
+                            {% else %}
+
+                                <div class="h-12 w-20 rounded bg-base-300"></div>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        {# Titre #}
+                        <td class="font-medium">
+                            {{ item.title }}
+                        </td>
+
+
+                        {# Introduction #}
+                        <td class="max-w-xs">
+                            <p class="line-clamp-2">
+                                {{ item.introduction }}
+                            </p>
+                        </td>
+
+
+                        {# Date de création #}
+                        <td>
+                            {{ item.createdAt ? item.createdAt|date('d/m/Y') : '—' }}
+                        </td>
+
+
+                        {# Date de publication #}
+                        <td>
+                            {{ item.publishedAt ? item.publishedAt|date('d/m/Y') : '—' }}
+                        </td>
+
+
+                        {# Statut #}
+                        <td>
+
+                            {% if item.isPublished %}
+
+                                <span class="badge badge-success">
+                                    Publiée
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-ghost">
+                                    Masquée
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        {# Actions #}
+                        <td>
+
+                            <div class="flex flex-wrap gap-2">
+
+                                {# Modifier #}
+                                <a
+                                    href="{{ path('app_admin_news_edit', {id: item.id}) }}"
+                                    class="btn btn-sm btn-info"
+                                >
+                                    Modifier
+                                </a>
+
+
+                                {# Publier / masquer #}
+                                <form
+                                    method="post"
+                                    action="{{ path('app_admin_news_toggle', {id: item.id}) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('toggle' ~ item.id) }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-success"
+                                    >
+                                        {{ item.isPublished ? 'Masquer' : 'Publier' }}
+                                    </button>
+
+                                </form>
+
+
+                                {# Supprimer #}
+                                <form
+                                    method="post"
+                                    action="{{ path('app_admin_news_delete', {id: item.id}) }}"
+                                    onsubmit="return confirm('Supprimer définitivement cette actualité ?');"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('delete' ~ item.id) }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-error"
+                                    >
+                                        Supprimer
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center py-8">
+                            Aucune actualité disponible.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

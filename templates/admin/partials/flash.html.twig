@@ -1,0 +1,14 @@
+{% set classes = {
+    success: 'alert-success',
+    error: 'alert-error',
+    warning: 'alert-warning',
+    info: 'alert-info'
+} %}
+
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div role="alert" class="alert {{ classes[type] ?? 'alert-info' }} mb-6">
+            <span>{{ message }}</span>
+        </div>
+    {% endfor %}
+{% endfor %}

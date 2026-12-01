@@ -1,0 +1,151 @@
+
+{# Onglet Commentaires #}
+<input
+    type="radio"
+    name="course_tabs"
+    role="tab"
+    class="tab"
+    aria-label="Commentaires"
+/>
+
+<div role="tabpanel" class="tab-content pt-8">
+    <h2 class="text-2xl font-medium mb-6">
+        Commentaires des abonnés
+    </h2>
+
+    {% if comments|length > 0 %}
+        {% set avgRounded = course.averageRating|round %}
+
+        <div class="rounded-xl border border-base-300 bg-base-200/40 p-5 mb-8">
+            <div class="flex items-center gap-2 text-lg">
+                <span>Note globale :</span>
+
+                <span class="text-amber-500 tracking-wider">
+                    {% for i in 1..5 %}
+                        {{ i <= avgRounded ? '★' : '☆' }}
+                    {% endfor %}
+                </span>
+
+                <span class="text-sm text-base-content/70">
+                    ({{ course.averageRating }}/5)
+                </span>
+            </div>
+
+            <p class="text-sm text-base-content/60 mt-1">
+                Calculée sur {{ comments|length }} commentaire{{ comments|length > 1 ? 's' : '' }}
+            </p>
+        </div>
+
+        <div class="divide-y divide-base-300">
+            {% for comment in comments %}
+                <article class="py-6 flex gap-4 items-start">
+
+                    <img
+                        src="{{ asset('images/users/' ~ (comment.author.imageName ?? 'default.jpg')) }}"
+                        alt="{{ comment.author.firstName }} {{ comment.author.lastName }}"
+                        class="w-12 h-12 rounded-full object-cover shrink-0"
+                    >
+
+                    <div class="space-y-1.5">
+
+                        <div class="text-sm font-medium">
+                            {{ comment.createdAt|date('d/m/Y') }}
+                            -
+                            {{ comment.author.firstName }}
+                            {{ comment.author.lastName }}
+                        </div>
+
+                        <p class="text-base-content/80 leading-relaxed">
+                            {{ comment.content }}
+                        </p>
+
+                        <div class="text-sm text-base-content/70">
+                            Évaluation de {{ comment.author.firstName }} :
+
+                            <span class="text-amber-500 tracking-wider ml-1">
+                                {% for i in 1..5 %}
+                                    {{ i <= comment.rating ? '★' : '☆' }}
+                                {% endfor %}
+                            </span>
+                        </div>
+
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <div class="rounded-xl border border-base-300 p-6">
+            <p class="text-base-content/60">
+                Aucun commentaire à afficher pour le moment.
+            </p>
+        </div>
+
+    {% endif %}
+</div>
+
+
+{# Onglet Poster un commentaire #}
+<input
+    type="radio"
+    name="course_tabs"
+    role="tab"
+    class="tab"
+    aria-label="Postez un commentaire"
+/>
+
+<div role="tabpanel" class="tab-content pt-8">
+
+    <div class="max-w-2xl">
+
+        <h2 class="text-2xl font-medium mb-6">
+            Votre commentaire
+        </h2>
+
+        {% if not app.user %}
+
+            <div class="rounded-xl border border-base-300 p-6 space-y-3">
+                <p class="text-base-content/70">
+                    Vous devez être connecté pour poster un commentaire.
+                </p>
+
+                <a href="{{ path('app_login') }}" class="btn btn-primary btn-sm">
+                    Se connecter
+                </a>
+            </div>
+
+        {% elseif alreadyCommented %}
+
+            <div class="rounded-xl border border-base-300 p-6">
+                <p class="text-base-content/70">
+                    Vous avez déjà posté un commentaire pour cette formation.
+                    Un membre ne peut poster qu'un seul commentaire par cours.
+                </p>
+            </div>
+
+        {% else %}
+
+            {{ form_start(form, {
+                'action': path('comments_create', {
+                    'slug': course.slug
+                }),
+                'attr': {
+                    'class': 'space-y-5',
+                    'novalidate': 'novalidate'
+                }
+            }) }}
+
+                {{ form_widget(form) }}
+
+                <button type="submit" class="btn btn-outline btn-error">
+                    Validez votre commentaire
+                </button>
+
+            {{ form_end(form) }}
+
+        {% endif %}
+
+    </div>
+
+</div>

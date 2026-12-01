@@ -1,0 +1,146 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Se connecter{% endblock %}
+
+{% block body %}
+
+<div class="min-h-[75vh] flex items-center justify-center px-4 py-12">
+
+    <div class="card bg-base-100 shadow-xl border border-base-300 w-full max-w-md">
+
+        <div class="card-body p-8 sm:p-10">
+
+            {# Message si déjà connecté #}
+            {% if app.user %}
+                <div class="alert alert-success mb-5">
+                    {{ ux_icon('lucide:check-circle', {class: 'w-5 h-5'}) }}
+
+                    <div>
+                        <p class="font-semibold">Vous êtes déjà connecté !</p>
+                        <p class="text-sm">{{ app.user.userIdentifier }}</p>
+                    </div>
+
+                    <a href="{{ logout_path() }}" class="link link-hover text-sm">
+                        Déconnexion
+                    </a>
+                </div>
+            {% endif %}
+
+            {# En-tête #}
+            <div class="text-center mb-6">
+
+                <div class="flex justify-center mb-4">
+                    <div class="bg-primary/10 text-primary rounded-full p-4">
+                        {{ ux_icon('lucide:graduation-cap', {class: 'w-10 h-10'}) }}
+                    </div>
+                </div>
+
+                <h1 class="text-3xl font-bold tracking-tight">
+                    Bienvenue !
+                </h1>
+
+                <p class="text-base-content/60 mt-2">
+                    Connectez-vous à votre espace de formation.
+                </p>
+
+            </div>
+
+            {# Erreur de connexion #}
+            {% if error %}
+                <div class="alert alert-error mb-5">
+                    {{ ux_icon('lucide:alert-circle', {class: 'w-5 h-5'}) }}
+
+                    <span>
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </span>
+                </div>
+            {% endif %}
+
+            {# Formulaire #}
+            <form method="post" class="space-y-4">
+
+                {# Email #}
+                <div class="form-control">
+
+                    <label for="username" class="label">
+                        <span class="label-text font-semibold">
+                            Adresse email
+                        </span>
+                    </label>
+
+                    <label class="input input-bordered flex items-center gap-3">
+                        {{ ux_icon('lucide:mail', {class: 'w-5 h-5 text-base-content/50'}) }}
+
+                        <input
+                            type="email"
+                            value="{{ last_username }}"
+                            name="_username"
+                            id="username"
+                            class="grow"
+                            placeholder="exemple@email.com"
+                            autocomplete="email"
+                            required
+                            autofocus
+                        >
+                    </label>
+
+                </div>
+
+                {# Mot de passe #}
+                <div class="form-control">
+
+                    <label for="password" class="label">
+                        <span class="label-text font-semibold">
+                            Mot de passe
+                        </span>
+                    </label>
+
+                    <label class="input input-bordered flex items-center gap-3">
+                        {{ ux_icon('lucide:lock', {class: 'w-5 h-5 text-base-content/50'}) }}
+
+                        <input
+                            type="password"
+                            name="_password"
+                            id="password"
+                            class="grow"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </label>
+
+                </div>
+
+                {# Token CSRF #}
+                <input
+                    type="hidden"
+                    name="_csrf_token"
+                    data-controller="csrf-protection"
+                    value="{{ csrf_token('authenticate') }}"
+                >
+
+                {# Bouton #}
+                <div class="pt-3">
+
+                    <button
+                        class="btn btn-primary btn-lg w-full shadow-md hover:shadow-lg transition-all"
+                        type="submit"
+                    >
+                        Se connecter
+
+                        {{ ux_icon('lucide:arrow-right', {class: 'w-5 h-5'}) }}
+                    </button>
+
+                </div>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

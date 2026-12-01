@@ -1,0 +1,51 @@
+
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<div class="container mx-auto p-6">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">{{ title }}</h1>
+
+        <a href="{{ path('app_admin_users') }}"
+           class="btn btn-outline">
+            Retour
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl max-w-2xl">
+        <div class="card-body">
+
+            {{ form_start(form) }}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {{ form_row(form.firstName) }}
+                    {{ form_row(form.lastName) }}
+                </div>
+
+                {{ form_row(form.email) }}
+
+                {{ form_row(form.role) }}
+
+                {{ form_row(form.plainPassword) }}
+
+                <div class="flex justify-end gap-3 mt-6">
+                    <a href="{{ path('app_admin_users') }}"
+                       class="btn btn-ghost">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        {{ is_edit ? 'Enregistrer les modifications' : 'Ajouter l’utilisateur' }}
+                    </button>
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

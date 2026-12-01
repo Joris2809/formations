@@ -1,0 +1,10 @@
+<div class="navbar bg-primary text-primary-content px-6">
+    <div class="flex-1">
+        <a href="{{ path('app_admin_courses') }}" class="text-xl font-bold">Formations - Administration</a>
+    </div>
+    <div class="flex-none flex items-center gap-4">
+        <span>{{ app.user.firstName }} {{ app.user.lastName }}</span>
+        <a href="{{ path('home') }}" class="btn btn-ghost btn-sm">Voir le site</a>
+        <a href="{{ path('app_logout') }}" class="btn btn-ghost btn-sm">Déconnexion</a>
+    </div>
+</div>

@@ -1,0 +1,107 @@
+{# templates/contact/contact.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Contactez-nous{% endblock %}
+
+{% block body %}
+<div class="min-h-[75vh] flex items-center justify-center px-4 py-12">
+    <div class="card bg-base-100 shadow-xl border border-base-300 w-full max-w-2xl">
+        <div class="card-body p-8 sm:p-10">
+
+            {# En-tête #}
+            <div class="text-center mb-6">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-primary/10 text-primary rounded-full p-4">
+                        {{ ux_icon('lucide:mail', {class: 'w-8 h-8'}) }}
+                    </div>
+                </div>
+
+                <h1 class="text-3xl font-bold">Contactez-nous</h1>
+                <p class="text-base-content/60 mt-2">
+                    Une question sur une formation ? Sélectionnez un administrateur et envoyez-lui un message.
+                </p>
+            </div>
+
+            {# Messages flash #}
+            {% include 'admin/partials/flash.html.twig' %}
+
+            {{ form_start(contactForm, {attr: {class: 'space-y-4'}}) }}
+
+                {# Liste déroulante des administrateurs #}
+                <div class="form-control">
+                    {{ form_label(contactForm.recipient, null, {
+                        label_attr: {class: 'label font-semibold'}
+                    }) }}
+                    {{ form_widget(contactForm.recipient, {
+                        attr: {class: 'select select-bordered w-full'}
+                    }) }}
+                    <div class="text-error text-sm mt-1">
+                        {{ form_errors(contactForm.recipient) }}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {# Nom #}
+                    <div class="form-control">
+                        {{ form_label(contactForm.name, null, {
+                            label_attr: {class: 'label font-semibold'}
+                        }) }}
+                        {{ form_widget(contactForm.name, {
+                            attr: {class: 'input input-bordered w-full'}
+                        }) }}
+                        <div class="text-error text-sm mt-1">
+                            {{ form_errors(contactForm.name) }}
+                        </div>
+                    </div>
+
+                    {# Email #}
+                    <div class="form-control">
+                        {{ form_label(contactForm.email, null, {
+                            label_attr: {class: 'label font-semibold'}
+                        }) }}
+                        {{ form_widget(contactForm.email, {
+                            attr: {class: 'input input-bordered w-full'}
+                        }) }}
+                        <div class="text-error text-sm mt-1">
+                            {{ form_errors(contactForm.email) }}
+                        </div>
+                    </div>
+                </div>
+
+                {# Sujet #}
+                <div class="form-control">
+                    {{ form_label(contactForm.subject, null, {
+                        label_attr: {class: 'label font-semibold'}
+                    }) }}
+                    {{ form_widget(contactForm.subject, {
+                        attr: {class: 'input input-bordered w-full'}
+                    }) }}
+                    <div class="text-error text-sm mt-1">
+                        {{ form_errors(contactForm.subject) }}
+                    </div>
+                </div>
+
+                {# Message #}
+                <div class="form-control">
+                    {{ form_label(contactForm.message, null, {
+                        label_attr: {class: 'label font-semibold'}
+                    }) }}
+                    {{ form_widget(contactForm.message, {
+                        attr: {class: 'textarea textarea-bordered w-full'}
+                    }) }}
+                    <div class="text-error text-sm mt-1">
+                        {{ form_errors(contactForm.message) }}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-full mt-4">
+                    Envoyer le message
+                    {{ ux_icon('lucide:arrow-right', {class: 'w-5 h-5'}) }}
+                </button>
+
+            {{ form_end(contactForm) }}
+
+        </div>
+    </div>
+</div>
+{% endblock %}
