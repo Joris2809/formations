@@ -1,0 +1,75 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon compte{% endblock %}
+
+{% block body %}
+
+<div class="max-w-2xl mx-auto px-4 py-12">
+
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold">
+            Mettre à jour mon compte
+        </h1>
+
+        <p class="text-base-content/60 mt-2">
+            Modifiez vos informations personnelles.
+        </p>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'error' : 'success' }} mb-5">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="card bg-base-100 shadow-xl border border-base-300">
+
+        <div class="card-body">
+
+            {{ form_start(form, {'attr': {'class': 'space-y-5'}}) }}
+
+                <div class="form-control">
+                    {{ form_label(form.firstName, 'Prénom') }}
+                    {{ form_widget(form.firstName) }}
+                    {{ form_errors(form.firstName) }}
+                </div>
+
+                <div class="form-control">
+                    {{ form_label(form.lastName, 'Nom') }}
+                    {{ form_widget(form.lastName) }}
+                    {{ form_errors(form.lastName) }}
+                </div>
+
+                <div class="form-control">
+                    {{ form_label(form.email, 'Adresse e-mail') }}
+                    {{ form_widget(form.email) }}
+                    {{ form_errors(form.email) }}
+                </div>
+
+                {{ form_rest(form) }}
+
+                <div class="flex flex-wrap gap-3 pt-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer les modifications
+                    </button>
+
+                    <a href="{{ path('app_profile') }}"
+                       class="btn btn-outline">
+                        Annuler
+                    </a>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

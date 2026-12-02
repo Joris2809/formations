@@ -253,18 +253,24 @@ public function removeComment(Comment $comment): static
     return $this;
 }
 
-public function getAverageRating(): float
-{
-    if ($this->comments->isEmpty()) {
-        return 0;
+
+    public function getAverageRating(): float
+    {
+        // On récupère uniquement les commentaires actifs
+        $activeComments = $this->comments->filter(
+            fn(Comment $comment) => !$comment->isDisabled()
+        );
+
+        if ($activeComments->isEmpty()) {
+            return 0;
+        }
+
+        $total = 0;
+
+        foreach ($activeComments as $comment) {
+            $total += $comment->getRating() ?? 0;
+        }
+
+        return $total / $activeComments->count();
     }
-
-    $total = 0;
-
-    foreach ($this->comments as $comment) {
-        $total += $comment->getRating() ?? 0;
-    }
-
-    return $total / $this->comments->count();
-}
 }

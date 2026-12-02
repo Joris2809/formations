@@ -294,24 +294,30 @@
 </style>
 {% endblock %}
 
+
 {% block javascripts %}
     {{ parent() }}
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        /*
+         * Gestion des modals des actualités.
+         * Compatible avec la navigation Symfony UX Turbo.
+         */
 
-            /*
-             * Ouverture de la modal
-             */
-            document.addEventListener('click', function (event) {
+        document.addEventListener('click', function (event) {
 
-                const button = event.target.closest('[data-open-news-modal]');
+            const target = event.target;
 
-                if (!button) {
-                    return;
-                }
+            if (!(target instanceof Element)) {
+                return;
+            }
 
-                const modalId = button.getAttribute('data-open-news-modal');
+            // OUVRIR LA MODAL
+            const openButton = target.closest('[data-open-news-modal]');
+
+            if (openButton) {
+
+                const modalId = openButton.getAttribute('data-open-news-modal');
                 const modal = document.getElementById(modalId);
 
                 if (!modal) {
@@ -322,40 +328,31 @@
                 if (!modal.open) {
                     modal.showModal();
                 }
-            });
 
-            /*
-             * Fermeture via les boutons
-             */
-            document.addEventListener('click', function (event) {
+                return;
+            }
 
-                const button = event.target.closest('[data-close-news-modal]');
+            // FERMER LA MODAL AVEC LES BOUTONS
+            const closeButton = target.closest('[data-close-news-modal]');
 
-                if (!button) {
-                    return;
-                }
+            if (closeButton) {
 
-                const modal = button.closest('dialog');
+                const modal = closeButton.closest('dialog.news-modal');
 
                 if (modal && modal.open) {
                     modal.close();
                 }
-            });
 
-            /*
-             * Fermeture en cliquant sur le fond
-             */
-            document.querySelectorAll('dialog.news-modal').forEach(function (modal) {
+                return;
+            }
 
-                modal.addEventListener('click', function (event) {
+            // FERMER EN CLIQUANT SUR LE FOND
+            if (target.matches('dialog.news-modal')) {
 
-                    if (event.target === modal) {
-                        modal.close();
-                    }
-
-                });
-
-            });
+                if (target.open) {
+                    target.close();
+                }
+            }
 
         });
     </script>

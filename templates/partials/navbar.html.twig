@@ -22,9 +22,25 @@
                 </div>
                 
                 <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52 mt-3">
-                    <li><a href="#">Mon compte</a></li>
-                    <li><a href="#">Mettre à jour mon compte</a></li>
-                    <li><a href="#">Changer mon mot de passe</a></li>
+                    
+                    <li>
+                        <a href="{{ path('app_profile') }}">
+                            Mon compte
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ path('app_profile_edit') }}">
+                            Mettre à jour mon compte
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ path('app_profile_password') }}">
+                            Changer mon mot de passe
+                        </a>
+                    </li>
+
                     
                     {% if is_granted('ROLE_ADMIN') %}
                         <div class="divider my-1"></div>

@@ -1,0 +1,94 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+
+<div class="max-w-3xl mx-auto px-4 py-12">
+
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold">Mon compte</h1>
+        <p class="text-base-content/60 mt-2">
+            Consultez vos informations personnelles.
+        </p>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'error' : 'success' }} mb-5">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="card bg-base-100 shadow-xl border border-base-300">
+        <div class="card-body">
+
+            <div class="flex items-center gap-5 mb-6">
+                <img
+                    src="{{ asset('images/user/' ~ (user.imageName ?? 'default.png')) }}"
+                    alt="Photo de profil"
+                    class="w-20 h-20 rounded-full object-cover"
+                >
+
+                <div>
+                    <h2 class="text-xl font-semibold">
+                        {{ user.firstName }} {{ user.lastName }}
+                    </h2>
+                    <p class="text-base-content/60">
+                        {{ user.email }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="space-y-4">
+
+                <div>
+                    <p class="text-sm text-base-content/60">Prénom</p>
+                    <p class="font-medium">{{ user.firstName }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm text-base-content/60">Nom</p>
+                    <p class="font-medium">{{ user.lastName }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm text-base-content/60">Adresse e-mail</p>
+                    <p class="font-medium">{{ user.email }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm text-base-content/60">Date d'inscription</p>
+                    <p class="font-medium">
+                        {{ user.createdAt|date('d/m/Y') }}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="flex flex-wrap gap-3">
+
+                <a href="{{ path('app_profile_edit') }}"
+                   class="btn btn-primary">
+                    Mettre à jour mon compte
+                </a>
+
+                <a href="{{ path('app_profile_password') }}"
+                   class="btn btn-outline">
+                    Changer mon mot de passe
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

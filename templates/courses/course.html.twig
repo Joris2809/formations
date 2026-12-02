@@ -102,7 +102,7 @@
 
         <div role="tabpanel" class="tab-content pt-8">
             <h2 class="text-2xl font-medium mb-6">
-                Commentaires des abonnés
+                Commentaires
             </h2>
 
             {% if comments|length > 0 %}
@@ -124,7 +124,7 @@
                     {% for comment in comments %}
                         <article class="py-6 flex gap-4 items-start">
                             <img
-                                src="{{ asset('images/users/' ~ (comment.author.imageName ?? 'default.jpg')) }}"
+                                src="{{ asset('images/user/' ~ (comment.author.imageName ?? 'default.jpg')) }}"
                                 alt="{{ comment.author.firstName }} {{ comment.author.lastName }}"
                                 class="w-12 h-12 rounded-full object-cover shrink-0"
                             >
