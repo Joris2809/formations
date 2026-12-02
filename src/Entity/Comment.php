@@ -49,6 +49,12 @@ class Comment
     #[ORM\JoinColumn(nullable: false)]
     private ?User $author = null;
 
+    #[ORM\Column]
+    private bool $isDisabled = false;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $moderationMessage = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -110,6 +116,30 @@ class Comment
     public function setAuthor(?User $author): static
     {
         $this->author = $author;
+
+        return $this;
+    }
+
+    public function isDisabled(): bool
+    {
+        return $this->isDisabled;
+    }
+
+    public function setIsDisabled(bool $isDisabled): static
+    {
+        $this->isDisabled = $isDisabled;
+
+        return $this;
+    }
+
+    public function getModerationMessage(): ?string
+    {
+        return $this->moderationMessage;
+    }
+
+    public function setModerationMessage(?string $moderationMessage): static
+    {
+        $this->moderationMessage = $moderationMessage;
 
         return $this;
     }

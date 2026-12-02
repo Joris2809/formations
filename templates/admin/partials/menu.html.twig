@@ -26,6 +26,13 @@
     </li>
 
     <li>
+        <a href="{{ path('app_admin_comments') }}"
+        class="{{ route starts with 'app_admin_comment' ? 'menu-active' : '' }}">
+            Gestion des commentaires
+        </a>
+    </li>
+
+    <li>
         <a href="{{ path('app_admin_users') }}"
            class="{{ route starts with 'app_admin_user' ? 'menu-active' : '' }}">
             Gestion des utilisateurs
